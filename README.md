@@ -1,18 +1,3 @@
----
-title: StormCast AI
-emoji: ⛈️
-colorFrom: blue
-colorTo: indigo
-sdk: streamlit
-app_file: app.py
-pinned: false
-tags:
-- streamlit
-- pytorch
-- nowcasting
-- weather
----
-
 # StormCast AI — Multimodal Thunderstorm & Lightning Nowcasting
 
 A GPU-accelerated PyTorch + ESP32 project that fuses **radar reflectivity**, **inverted satellite IR**, **gridded lightning**, **NWP CAPE**, **BMP280 pressure**, and **AS3935 lightning proximity** to estimate a binary lightning/severe-storm hazard mask on a 2-D grid. All original software-only modes remain available.

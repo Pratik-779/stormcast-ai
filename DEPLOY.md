@@ -1,46 +1,44 @@
-# Free deployment on Hugging Face Spaces
+# Free deployment on Streamlit Community Cloud
 
-The repository is prepared as a free **Streamlit** Space.
+The Streamlit Community Cloud free tier can host public apps directly from GitHub.
 
 ## What works online
 
 - Held-out test storm demo
 - Upload sample (`.npz`, `.nc`, `.h5`)
 - Saved telemetry history from `data/iot_buffer.csv`
-- Model inference, maps, alert badge, and metrics
+- Model inference, forecast maps, alert badge, and metrics
 
 ## What does not work online
 
-Live MQTT from your home ESP32 cannot reach a free cloud Space. The **Live Hardware Node**
+A free cloud server cannot receive MQTT from your home ESP32. The **Live Hardware Node**
 option will show the saved history, not fresh home readings.
 
 ## Deploy steps
 
-1. Create a free account at https://huggingface.co if needed.
-2. Create a token with **write** permission:
-   https://huggingface.co/settings/tokens
-3. Create a new Space:
-   https://huggingface.co/new-space
-   - Owner: your username
-   - Space name: `stormcast-ai`
-   - SDK: **Streamlit**
-   - Visibility: **Public** or **Private**
-4. In the Space, open **Files → Add file → Upload file** and upload all project files,
-   or clone the Space repository and push this project into it.
+1. Open https://streamlit.io/cloud
+2. Sign in with **GitHub**.
+3. Click **New app**.
+4. Select:
+   - Repository: `Pratik-779/stormcast-ai`
+   - Branch: `master`
+   - Main file path: `app.py`
+5. Leave the default subdomain or choose one, for example `stormcast-ai`.
+6. Click **Deploy**.
 
-If pushing with Git, use:
+The deployment uses:
 
-```bash
-git remote add hf https://huggingface.co/spaces/<YOUR_USERNAME>/stormcast-ai
-git push hf master
+- `requirements.txt` — CPU-only PyTorch plus app dependencies
+- `.python-version` — Python 3.12
+- `checkpoints/best_model.pt` — trained model included in the repo
+- `data/iot_buffer.csv` — saved telemetry snapshot
+
+The first build may take several minutes because PyTorch and Streamlit are large.
+
+After deployment, the URL will look like:
+
+```text
+https://stormcast-ai.streamlit.app
 ```
 
-When asked for a password, use your Hugging Face **token** as the password.
-
-Hugging Face will build the Space using:
-
-- `README.md` front matter (Streamlit SDK + `app.py`)
-- `setup.sh` (CPU-only PyTorch)
-- `requirements.txt`
-
-The first build can take several minutes because PyTorch is large.
+If the build fails, open the app's logs and share the error.
