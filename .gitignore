@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Generated training and verification artifacts
+checkpoints_smoke/
+outputs_smoke/
+
+# Keep the trained checkpoint and presentation results in the repository so the
+# dashboard works on another machine without retraining.
+!checkpoints/
+!checkpoints/best_model.pt
+!outputs/
+!outputs/*.png
+!outputs/*.json
+!data/
+!data/iot_buffer.csv
+
+# Streamlit / local tooling
+.streamlit/
+.pytest_cache/

@@ -1,0 +1,108 @@
+{
+  "checkpoint": "checkpoints\\best_model.pt",
+  "test_samples": 154,
+  "test_pixels": 630784,
+  "model": {
+    "thresholds": {
+      "0.3": {
+        "threshold": 0.3,
+        "tp": 12036,
+        "fp": 24685,
+        "fn": 9726,
+        "tn": 584337,
+        "CSI": 0.25913406678579887,
+        "POD": 0.5530741659773918,
+        "FAR": 0.6722311483892051
+      },
+      "0.5": {
+        "threshold": 0.5,
+        "tp": 11024,
+        "fp": 19184,
+        "fn": 10738,
+        "tn": 589838,
+        "CSI": 0.2692326478776926,
+        "POD": 0.5065710872162486,
+        "FAR": 0.6350635593220338
+      },
+      "0.7": {
+        "threshold": 0.7,
+        "tp": 9822,
+        "fp": 14143,
+        "fn": 11940,
+        "tn": 594879,
+        "CSI": 0.27355521515109316,
+        "POD": 0.45133719327267713,
+        "FAR": 0.5901523054454413
+      }
+    },
+    "brier_score": 0.037692819810830086,
+    "pr_auc_average_precision": 0.37717488773586877
+  },
+  "persistence": {
+    "thresholds": {
+      "0.3": {
+        "threshold": 0.3,
+        "tp": 9003,
+        "fp": 23072,
+        "fn": 12759,
+        "tn": 585950,
+        "CSI": 0.20080742293794887,
+        "POD": 0.4137027846705266,
+        "FAR": 0.7193141075604053
+      },
+      "0.5": {
+        "threshold": 0.5,
+        "tp": 9003,
+        "fp": 23072,
+        "fn": 12759,
+        "tn": 585950,
+        "CSI": 0.20080742293794887,
+        "POD": 0.4137027846705266,
+        "FAR": 0.7193141075604053
+      },
+      "0.7": {
+        "threshold": 0.7,
+        "tp": 9003,
+        "fp": 23072,
+        "fn": 12759,
+        "tn": 585950,
+        "CSI": 0.20080742293794887,
+        "POD": 0.4137027846705266,
+        "FAR": 0.7193141075604053
+      }
+    },
+    "brier_score": 0.05680391385957792,
+    "pr_auc_average_precision": 0.13634774463411561
+  },
+  "skill_check_passed": true,
+  "fusion_sensitivity_passed": true,
+  "hardware_sensitivity": [
+    {
+      "label": "Baseline - no local storm",
+      "pressure_hpa": 1013.25,
+      "lightning_distance_km": -1.0,
+      "peak_probability": 0.9923341274261475,
+      "station_probability": 0.05439931899309158,
+      "warned_cells": 211,
+      "warned_area_percent": 5.1513671875
+    },
+    {
+      "label": "AS3935-only - 5 km",
+      "pressure_hpa": 1013.25,
+      "lightning_distance_km": 5.0,
+      "peak_probability": 0.9920312166213989,
+      "station_probability": 0.0787840187549591,
+      "warned_cells": 187,
+      "warned_area_percent": 4.5654296875
+    },
+    {
+      "label": "AS3935 + BMP280 - 994 hPa, 5 km",
+      "pressure_hpa": 994.0,
+      "lightning_distance_km": 5.0,
+      "peak_probability": 0.9885804057121277,
+      "station_probability": 0.08269733935594559,
+      "warned_cells": 247,
+      "warned_area_percent": 6.0302734375
+    }
+  ]
+}
