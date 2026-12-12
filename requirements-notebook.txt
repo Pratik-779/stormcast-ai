@@ -1,0 +1,5 @@
+# Extra packages only needed to open/edit StormCast_Project.ipynb.
+# The deployed dashboard does not need these.
+-r requirements.txt
+jupyter>=1.0
+nbformat>=5.9

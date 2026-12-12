@@ -28,7 +28,7 @@ option will show the saved history, not fresh home readings.
 
 The deployment uses:
 
-- `requirements.txt` — CPU-only PyTorch plus app dependencies
+- `requirements.txt` — standard PyPI dependencies only
 - `.python-version` — Python 3.12
 - `checkpoints/best_model.pt` — trained model included in the repo
 - `data/iot_buffer.csv` — saved telemetry snapshot
